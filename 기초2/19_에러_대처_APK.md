@@ -87,7 +87,7 @@ e: file:///C:/study/Basics/app/src/main/java/com/example/basics/Lesson09.kt:12:1
 
 ![Problems 창](images/16_problems.png)
 
-왼쪽 아래 **(!)** 아이콘 = Problems 창. `is never used`(만들고 아직 안 씀) 같은 **⚠ 경고는 빌드에 문제없으니 무시**해도 됩니다. 빨간 **❗ 에러**만 고칩니다.
+왼쪽 아래 **(!)** 아이콘 = Problems 창. `is never used`(만들고 아직 안 씀) 같은 **⚠ 경고**는 "문법은 맞지만 확인해 보라"는 뜻이라 빌드·실행은 됩니다. `is never used`는 다른 파일에서 쓰기 시작하면 사라집니다. 빨간 **❗ 에러**만 고칩니다.
 
 ---
 
@@ -120,7 +120,7 @@ E AndroidRuntime:     at com.example.basics.MainActivity.onCreate$lambda$0(MainA
 |---|---|
 | `java.lang.ArrayIndexOutOfBoundsException: length=5; index=5` | **무슨 에러인지** — 길이 5인데 5번(6번째)을 찾음 |
 | `at com.example.basics.…(Lessons2.kt:206)` | **내 패키지(`com.example.basics`)가 처음 나오는 줄** = 내 코드에서 터진 곳. 파란 `Lessons2.kt:206`을 누르면 그 줄로 이동 |
-| 그 아래 `androidx…` 줄들 | 안드로이드 내부. 무시 |
+| 그 아래 `androidx…`, `java…` 줄들 | **누가 누구를 불렀는지** 거꾸로 적은 기록. 내 코드(`MainActivity` → `setContent`)를 안드로이드·Compose 내부 코드가 불러 준 순서입니다. 고칠 곳은 내 코드 줄이므로, 여기서는 첫 `com.example.basics` 줄만 보면 됩니다 |
 
 > 위 기록은 스크린샷용 연습 프로젝트에서 받은 것이라 파일 이름이 `Lessons2.kt`입니다. 직접 해 보면 `Lesson10.kt:줄번호`처럼 **내 파일 이름**이 나옵니다.
 
