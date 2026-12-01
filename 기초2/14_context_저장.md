@@ -30,6 +30,8 @@
 ### Compose 화면에서 Context 얻기
 
 ```kotlin
+// LocalContext.current = 지금 이 화면이 속한 앱의 Context를 꺼내 온다.
+//   @Composable 함수 안에서만 쓸 수 있다. 함수 맨 위에서 한 번 꺼내 두고 쓴다
 val context = LocalContext.current
 ```
 
@@ -40,6 +42,7 @@ val context = LocalContext.current
 ### 2-1. 토스트 — 잠깐 뜨는 안내
 
 ```kotlin
+// makeText(누가, 문구, 시간) = 토스트를 만들고 → .show() = 화면에 띄운다
 Toast.makeText(context, "좋아요 3개!", Toast.LENGTH_SHORT).show()
 ```
 
@@ -53,6 +56,8 @@ Toast.makeText(context, "좋아요 3개!", Toast.LENGTH_SHORT).show()
 매번 길게 쓰기 귀찮으니 **확장 함수**(03단원)로 줄입니다.
 
 ```kotlin
+// fun Context.toast(…) = Context에 toast라는 함수를 내가 붙인다 (확장 함수)
+//   this = 점 앞의 Context. 그래서 makeText에 context 대신 this를 넣는다
 fun Context.toast(message: String) =
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 
@@ -74,6 +79,9 @@ prefs.getInt("likes", 0)                    // "likes" 칸 읽기 (없으면 0)
 ### 2-3. Intent — 다른 앱에 부탁하기 (브라우저 열기)
 
 ```kotlin
+// Intent(ACTION_VIEW, 주소) = "이 주소를 보여 줘" 쪽지
+//   Uri.parse("…") = 글자로 된 주소를 안드로이드가 알아듣는 주소 객체로 바꾼다
+// context.startActivity(쪽지) = 시스템에 쪽지를 건넨다 → 시스템이 브라우저를 연다
 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko.wikipedia.org")))
 ```
 
@@ -88,6 +96,9 @@ context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko.wikipedia
 ```kotlin
 package com.example.basics
 
+// Context에 toast 함수를 붙인다 (확장 함수). 함수 밖에 만들어서 어느 화면에서든 쓸 수 있다
+//   message = 띄울 문구 / this = 점 앞의 Context
+//   LENGTH_SHORT = 약 2초 / .show() = 띄우기 (빼먹으면 안 보임)
 fun Context.toast(message: String) =
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 ```
@@ -98,16 +109,21 @@ fun Context.toast(message: String) =
 +
 + @Composable
 + fun Lesson14() {
++     // 이 앱의 신분증(Context). 토스트·저장·브라우저에 쓴다
 +     val context = LocalContext.current
++     // "practice"라는 이름의 저장소를 연다. MODE_PRIVATE = 우리 앱만 읽고 쓸 수 있게
++     //   remember { } = 다시 그릴 때마다 새로 열지 않고 한 번 연 걸 계속 쓴다
 +     val prefs = remember { context.getSharedPreferences("practice", Context.MODE_PRIVATE) }
++     // 좋아요 수 상태. 처음 값을 0이 아니라 "저장소의 likes 칸"에서 읽어 온다 (없으면 0)
++     //   → 앱을 껐다 켜도 저장해 둔 숫자로 시작
 +     var likes by remember { mutableIntStateOf(prefs.getInt("likes", 0)) }
 +
 +     Column(
-+         Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
-+         horizontalAlignment = Alignment.CenterHorizontally
++         Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),   // 화면 전체 + 여백
++         horizontalAlignment = Alignment.CenterHorizontally            // 가로 가운데
 +     ) {
-+         Text("♥ $likes", fontSize = 56.sp, color = Color(0xFFE91E63))
-+         Text("(앱을 껐다 켜도 남아 있어요)", color = Color.Gray)
++         Text("♥ $likes", fontSize = 56.sp, color = Color(0xFFE91E63)) // 하트 + 좋아요 수, 크게 분홍
++         Text("(앱을 껐다 켜도 남아 있어요)", color = Color.Gray)        // 안내 문구
 +         Spacer(Modifier.height(24.dp))
 +     }
 + }
@@ -120,9 +136,9 @@ fun Context.toast(message: String) =
 ```diff
           Spacer(Modifier.height(24.dp))
 +         Button(onClick = {
-+             likes++
-+             prefs.edit().putInt("likes", likes).apply()
-+             context.toast("좋아요 ${likes}개!")
++             likes++                                          // ① 상태 늘리기 → 화면 숫자가 바뀜
++             prefs.edit().putInt("likes", likes).apply()      // ② 저장소 "likes" 칸에 저장 (apply = 저장 실행)
++             context.toast("좋아요 ${likes}개!")              // ③ 토스트로 알려 주기 (3-1의 확장 함수)
 +         }, modifier = Modifier.fillMaxWidth()) { Text("좋아요 누르기") }
       }
 ```
@@ -132,6 +148,7 @@ fun Context.toast(message: String) =
 ```diff
           }, modifier = Modifier.fillMaxWidth()) { Text("좋아요 누르기") }
 +         Button(onClick = {
++             // "이 주소를 보여 줘" 쪽지를 시스템에 건넨다 → 브라우저가 열린다
 +             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko.wikipedia.org")))
 +         }, modifier = Modifier.fillMaxWidth()) { Text("위키백과 열기") }
       }
@@ -140,30 +157,31 @@ fun Context.toast(message: String) =
 ### import
 
 ```kotlin
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+// 빨간 글자 위에서 Alt + Enter → 자동으로 추가된다. (getValue · setValue는 직접 붙여 넣기)
+import android.content.Context                             // Context 신분증
+import android.content.Intent                              // Intent "이런 일 해 줘" 쪽지
+import android.net.Uri                                     // 주소 객체
+import android.widget.Toast                                // 토스트
+import androidx.compose.foundation.layout.Column           // Column { } 위→아래
+import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
+import androidx.compose.foundation.layout.fillMaxSize      // 화면 전체
+import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
+import androidx.compose.foundation.layout.height           // 높이
+import androidx.compose.foundation.layout.padding          // 여백
+import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
+import androidx.compose.material3.Button                   // 버튼
+import androidx.compose.material3.Text                     // 글자
+import androidx.compose.runtime.Composable                 // @Composable 표시
+import androidx.compose.runtime.getValue                   // by로 상태 읽기
+import androidx.compose.runtime.mutableIntStateOf          // 지켜보는 정수
+import androidx.compose.runtime.remember                   // 값 기억
+import androidx.compose.runtime.setValue                   // by로 상태 바꾸기
+import androidx.compose.ui.Alignment                       // Alignment.CenterHorizontally
+import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
+import androidx.compose.ui.graphics.Color                  // 색
+import androidx.compose.ui.platform.LocalContext           // 화면에서 Context 꺼내기
+import androidx.compose.ui.unit.dp                         // 크기 단위 dp
+import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
 ```
 
 `setContent { Lesson14() }` → ▶

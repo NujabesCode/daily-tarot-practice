@@ -57,13 +57,19 @@ package com.example.basics
 
 @Composable
 fun Lesson06() {
+    // 위 → 아래로 쌓기. 상태바를 피하고 사방 16dp 띄움 (05단원)
     Column(Modifier.safeDrawingPadding().padding(16.dp)) {
-        Text("① padding → background")
+        Text("① padding → background")   // 설명 글자
         Text(
             "안녕",
             fontSize = 24.sp,
+            // 왼쪽부터 차례로 적용:
+            //   1) padding(16.dp) = 먼저 바깥에 16dp 여백을 만들고
+            //   2) background(노랑) = 남은 안쪽(글자 둘레)만 노랗게 칠한다
+            //   → 노랑은 글자 둘레에만 보인다
             modifier = Modifier.padding(16.dp).background(Color.Yellow)
         )
+        // Spacer = 아무것도 안 그리는 빈칸. 높이 16dp만큼 다음 것과 띄운다.
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -80,9 +86,13 @@ fun Lesson06() {
 +         Text(
 +             "안녕",
 +             fontSize = 24.sp,
++             // ①과 순서만 반대:
++             //   1) background(노랑) = 먼저 전체를 노랗게 칠하고
++             //   2) padding(16.dp) = 그 안쪽에 여백을 만든다
++             //   → 여백까지 노랗게 보인다
 +             modifier = Modifier.background(Color.Yellow).padding(16.dp)
 +         )
-+         Spacer(Modifier.height(16.dp))
++         Spacer(Modifier.height(16.dp))   // 다음 것과 16dp 띄우기
       }
 ```
 
@@ -92,14 +102,16 @@ fun Lesson06() {
           Spacer(Modifier.height(16.dp))
 +
 +         Text("③ size + clip + border")
++         // 안에 아무것도 없는 Box = 크기·모양·색만 있는 도형
 +         Box(
 +             Modifier
-+                 .size(100.dp)
-+                 .clip(RoundedCornerShape(20.dp))
-+                 .background(Color(0xFF90CAF9))
++                 .size(100.dp)                       // 1) 가로세로 100dp
++                 .clip(RoundedCornerShape(20.dp))    // 2) 모서리를 20dp만큼 둥글게 자름
++                 .background(Color(0xFF90CAF9))      // 3) 잘린 모양 안을 하늘색으로 칠함
++                 // 4) 두께 3dp, 진한 파랑 테두리. 모양을 clip과 똑같이 줘야 모서리가 맞는다
 +                 .border(3.dp, Color(0xFF1565C0), RoundedCornerShape(20.dp))
 +         )
-+         Spacer(Modifier.height(16.dp))
++         Spacer(Modifier.height(16.dp))   // 다음 것과 16dp 띄우기
       }
 ```
 
@@ -111,6 +123,7 @@ fun Lesson06() {
           Spacer(Modifier.height(16.dp))
 +
 +         Text("④ CircleShape")
++         // 80dp 정사각형 → CircleShape(원)으로 자름 → 연두색 칠하기 = 연두색 동그라미
 +         Box(Modifier.size(80.dp).clip(CircleShape).background(Color(0xFFA5D6A7)))
       }
 ```
@@ -118,24 +131,25 @@ fun Lesson06() {
 ### import
 
 ```kotlin
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+// 빨간 글자 위에서 Alt + Enter → 자동으로 추가된다.
+import androidx.compose.foundation.background              // .background(색)
+import androidx.compose.foundation.border                  // .border(두께, 색, 모양) 테두리
+import androidx.compose.foundation.layout.Box              // Box { } (여기서는 도형용)
+import androidx.compose.foundation.layout.Column           // Column { } 위→아래
+import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
+import androidx.compose.foundation.layout.height           // .height(…) 높이만 정하기
+import androidx.compose.foundation.layout.padding          // .padding(…) 여백
+import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
+import androidx.compose.foundation.layout.size             // .size(…) 크기
+import androidx.compose.foundation.shape.CircleShape       // 원 모양
+import androidx.compose.foundation.shape.RoundedCornerShape // 둥근 사각형 모양
+import androidx.compose.material3.Text                     // Text(…) 글자
+import androidx.compose.runtime.Composable                 // @Composable 표시
+import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
+import androidx.compose.ui.draw.clip                       // .clip(모양) 모양대로 자르기
+import androidx.compose.ui.graphics.Color                  // 색
+import androidx.compose.ui.unit.dp                         // 크기 단위 dp
+import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
 ```
 
 `setContent { Lesson06() }` → ▶

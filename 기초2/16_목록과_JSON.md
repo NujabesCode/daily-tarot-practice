@@ -80,6 +80,9 @@ app/src/main/
 ```kotlin
 package com.example.basics
 
+// 과일 한 개의 정보를 담는 상자. JSON의 { } 하나 = Fruit 하나
+//   data class = 값을 담는 용도의 클래스. println 하면 안의 값이 보기 좋게 나온다
+//   id·name·price·desc = JSON 이름표와 같은 이름으로 맞춰 두면 헷갈리지 않는다
 data class Fruit(val id: Int, val name: String, val price: Int, val desc: String)
 ```
 
@@ -87,11 +90,16 @@ data class Fruit(val id: Int, val name: String, val price: Int, val desc: String
 
 ```diff
 +
++ // fruits.json을 읽어서 과일 리스트로 돌려주는 함수. 파일을 열려면 Context가 필요해서 받는다
 + fun loadFruits(context: Context): List<Fruit> {
++     // ① assets의 fruits.json을 열고 → 처음부터 끝까지 글자로 읽는다 → use가 다 읽으면 파일을 닫아 줌
 +     val text = context.assets.open("fruits.json").bufferedReader().use { it.readText() }
++     // ② 글자를 [ … ] 목록으로 바꾼다
 +     val array = JSONArray(text)
++     // ③ 목록 길이만큼 i = 0, 1, 2 … 를 돌면서 Fruit를 하나씩 만들어 리스트로 돌려준다
 +     return List(array.length()) { i ->
-+         val o = array.getJSONObject(i)
++         val o = array.getJSONObject(i)   // i번째 { … }
++         // 이름표로 값을 꺼내 Fruit 상자에 담는다. 이름표 철자가 JSON과 똑같아야 한다
 +         Fruit(o.getInt("id"), o.getString("name"), o.getInt("price"), o.getString("desc"))
 +     }
 + }
@@ -112,27 +120,33 @@ data class Fruit(val id: Int, val name: String, val price: Int, val desc: String
 +
 + @Composable
 + fun Lesson16() {
-+     val context = LocalContext.current
++     val context = LocalContext.current               // 파일 열기·토스트에 쓸 Context (14단원)
++     // 파일은 한 번만 읽는다. remember 없이 쓰면 다시 그릴 때마다 파일을 새로 읽는다
 +     val fruits = remember { loadFruits(context) }
 +
 +     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp)) {
-+         Text("과일 가게 (${fruits.size}개)", fontSize = 26.sp)
++         Text("과일 가게 (${fruits.size}개)", fontSize = 26.sp)   // 제목 + 과일 개수
 +         Spacer(Modifier.height(8.dp))
++         // 스크롤되는 목록. 화면에 보이는 줄만 그린다
 +         LazyColumn {
++             // 리스트의 과일 하나하나(f)마다 { } 안을 한 줄로 그린다
 +             items(fruits) { f ->
++                 // 과일 한 줄 = 위: 이름·가격 / 아래: 설명
 +                 Column(
 +                     Modifier
-+                         .fillMaxWidth()
-+                         .clickable { context.toast("${f.name} 골랐어요") }
-+                         .padding(vertical = 12.dp)
++                         .fillMaxWidth()                                       // 줄 전체 폭
++                         .clickable { context.toast("${f.name} 골랐어요") }   // 줄을 누르면 토스트
++                         .padding(vertical = 12.dp)                            // 위아래 12dp 여백 (누르는 영역 안쪽)
 +                 ) {
 +                     Row(Modifier.fillMaxWidth()) {
++                         // 이름이 남는 폭을 다 차지 → 가격은 오른쪽 끝으로 밀린다
 +                         Text(f.name, fontSize = 20.sp, modifier = Modifier.weight(1f))
++                         // "%,d원".format(1500) → "1,500원" (세 자리마다 쉼표)
 +                         Text("%,d원".format(f.price), fontSize = 20.sp)
 +                     }
-+                     Text(f.desc, color = Color.Gray)
++                     Text(f.desc, color = Color.Gray)   // 설명은 회색
 +                 }
-+                 HorizontalDivider()
++                 HorizontalDivider()   // 줄과 줄 사이 가로 구분선
 +             }
 +         }
 +     }
@@ -150,28 +164,29 @@ data class Fruit(val id: Int, val name: String, val price: Int, val desc: String
 ### import
 
 ```kotlin
-import android.content.Context
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.json.JSONArray
+// 빨간 글자 위에서 Alt + Enter → 자동으로 추가된다.
+import android.content.Context                             // Context
+import androidx.compose.foundation.clickable               // .clickable { } 누를 수 있게
+import androidx.compose.foundation.layout.Column           // Column { } 위→아래
+import androidx.compose.foundation.layout.Row              // Row { } 왼쪽→오른쪽
+import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
+import androidx.compose.foundation.layout.fillMaxSize      // 화면 전체
+import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
+import androidx.compose.foundation.layout.height           // 높이
+import androidx.compose.foundation.layout.padding          // 여백
+import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
+import androidx.compose.foundation.lazy.LazyColumn         // 스크롤되는 목록
+import androidx.compose.foundation.lazy.items              // items(리스트) { } (lazy.items를 골라야 함)
+import androidx.compose.material3.HorizontalDivider        // 가로 구분선
+import androidx.compose.material3.Text                     // 글자
+import androidx.compose.runtime.Composable                 // @Composable 표시
+import androidx.compose.runtime.remember                   // 값 기억 (파일 한 번만 읽기)
+import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
+import androidx.compose.ui.graphics.Color                  // 색
+import androidx.compose.ui.platform.LocalContext           // 화면에서 Context 꺼내기
+import androidx.compose.ui.unit.dp                         // 크기 단위 dp
+import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
+import org.json.JSONArray                                  // JSON 목록 [ … ] 읽기
 ```
 
 > ⚠️ `items(fruits)`가 빨간색이면 `import androidx.compose.foundation.lazy.items`가 빠진 것입니다. (Alt + Enter 후보에서 `lazy.items` 고르기)
