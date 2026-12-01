@@ -191,7 +191,19 @@ import org.json.JSONArray                                  // JSON 목록 [ … 
 
 > ⚠️ `items(fruits)`가 빨간색이면 `import androidx.compose.foundation.lazy.items`가 빠진 것입니다. (Alt + Enter 후보에서 `lazy.items` 고르기)
 
-`setContent { Lesson16() }` → ▶
+**▶ 앱에서 확인하기**
+
+1. 왼쪽 프로젝트 창에서 **`MainActivity.kt`** 를 엽니다.
+2. `setContent { }` 안의 함수 이름을 이번 화면으로 바꿉니다. (파일을 만들기만 하면 앱에는 안 나옵니다. **여기서 불러야** 화면에 그려집니다)
+
+```diff
+          setContent {
+-             Lesson15()
++             Lesson16()
+          }
+```
+
+3. 위쪽 **▶ Run** (`Shift + F10`) → 에뮬레이터에 이 화면이 뜹니다.
 
 ---
 
