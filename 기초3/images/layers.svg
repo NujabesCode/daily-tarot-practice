@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='520' viewBox='0 0 760 520'>
+<rect width='760' height='520' fill='#fff'/>
+<style>text{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}</style>
+<text x='380' y='32' font-size='20' font-weight='bold' text-anchor='middle' fill='#263238'>코드의 { } 겹침 = 화면의 겹침</text>
+<rect x='30' y='50' width='700' height='450' rx='14' fill='#ECEFF1' stroke='#607D8B' stroke-width='2'/>
+<text x='46' y='78' font-size='16' font-weight='bold' fill='#455A64'>MainActivity (창) — 안드로이드가 만들고 onCreate를 부름</text>
+<rect x='55' y='92' width='650' height='392' rx='12' fill='#FFF3E0' stroke='#FB8C00' stroke-width='2'/>
+<text x='71' y='118' font-size='16' font-weight='bold' fill='#E65100'>setContent { } — 창 위에 Compose 그리기 영역</text>
+<rect x='80' y='132' width='600' height='336' rx='12' fill='#EDE7F6' stroke='#7E57C2' stroke-width='2'/>
+<text x='96' y='158' font-size='16' font-weight='bold' fill='#4527A0'>① BasicsTheme { } — 색·글꼴 기준을 정함</text>
+<rect x='105' y='172' width='550' height='280' rx='12' fill='#E3F2FD' stroke='#1E88E5' stroke-width='2'/>
+<text x='121' y='198' font-size='16' font-weight='bold' fill='#0D47A1'>② Scaffold { innerPadding -&gt; } — 화면 틀 (전체 크기)</text>
+<rect x='130' y='212' width='500' height='44' rx='6' fill='#BBDEFB' stroke='#1E88E5' stroke-width='1.5' stroke-dasharray='6,4'/>
+<text x='380' y='240' font-size='14' text-anchor='middle' fill='#0D47A1'>innerPadding = 상태바 높이만큼 띄우는 여백</text>
+<rect x='130' y='266' width='500' height='170' rx='10' fill='#E8F5E9' stroke='#43A047' stroke-width='2'/>
+<text x='146' y='292' font-size='16' font-weight='bold' fill='#1B5E20'>③ Greeting(name, modifier = padding(innerPadding))</text>
+<rect x='160' y='308' width='300' height='56' rx='8' fill='#fff' stroke='#43A047' stroke-width='2'/>
+<text x='310' y='343' font-size='20' text-anchor='middle' fill='#263238'>Text("Hello Android!")</text>
+<text x='146' y='400' font-size='14' fill='#2E7D32'>→ 실제로 화면에 보이는 것은 맨 안쪽의 Text 하나</text>
+<text x='146' y='422' font-size='14' fill='#2E7D32'>→ 바깥 겹들은 "어디에, 어떤 색으로, 얼마나 띄워서" 그릴지를 정함</text>
+</svg>
