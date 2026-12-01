@@ -78,7 +78,9 @@ val r3 = r2.h()     <span class="c">// ③ r2(②의 결과)에 h를 부름 → 
 그래서 <b>앞 함수가 돌려준 값에 그 함수가 있으면</b> 이어 붙일 수 있고, 없으면 빨간 줄이 난다.</div>
 
 <div class="box"><b>점 뒤에는 속성도 올 수 있다</b><br>
-<code>length</code>, <code>size</code>처럼 <code>()</code>가 없는 것은 함수가 아니라 <b>속성</b>(그 값이 원래 가진 정보)입니다. 속성도 똑같이 앞에서 돌려받은 값에 점을 찍어 이어 씁니다.<br>
+<code>length</code>, <code>size</code>처럼 <code>()</code>가 없는 것은 <b>속성</b>입니다. 코드에서는 <code>val length: Int</code>처럼 정의돼 있어서 <b>괄호 없이</b> 씁니다. (<code>"5".length()</code>라고 쓰면 빨간 줄)<br>
+속성을 읽는 순간 컴퓨터 안에서는 <b>값을 꺼내 주는 함수(getter)</b>가 실행됩니다. 즉 속성 = "괄호 없이 쓰게 만든, 값을 꺼내는 함수"입니다. (2-5에서 직접 만들어 봄)<br>
+속성도 함수처럼 앞에서 돌려받은 값에 점을 찍어 이어 씁니다.<br>
 <code>5.toString().length</code> → <code>"5"</code>의 글자 수 → <code>1</code> &nbsp;&nbsp;/&nbsp;&nbsp; <code>"  kotlin ".trim().length</code> → <code>6</code><br>
 그래서 체이닝은 정확히는 "앞에서 돌려받은 값에 점(<code>.</code>)을 찍어 <b>함수나 속성</b>을 이어 쓰는 것"입니다.</div>
 
