@@ -44,6 +44,8 @@
 | `Text`, `Button`, `Icon` | `androidx.compose.material3.…` | `androidx.compose.material.…` (옛 버전) |
 | `items` (LazyColumn 안) | `androidx.compose.foundation.lazy.items` | |
 
+> 이름별 전체 표(`Modifier`, `Alignment`, `Image`, `Canvas` 등): **[import 고르는 법](import_고르는_법.md)**
+
 5. 빨간색이 사라지고 파일 맨 위 `import`에 한 줄 추가됨 (접혀 있으면 `import ...` 왼쪽 `>`로 펼침)
 
 | Alt + Enter를 눌렀는데 | 이유 / 할 일 |
@@ -57,6 +59,7 @@
 1. `Modifier.fil` 까지 치면 목록이 뜸 (안 뜨면 `Ctrl + Space`)
 2. ↑↓로 `fillMaxWidth` 고르고 **Enter** → 이름 완성 + **import 자동 추가**
 3. 그래서 처음부터 자동 완성으로 고르는 습관을 들이면 Alt + Enter를 덜 씁니다.
+4. 목록에 같은 이름이 여러 개면 → 오른쪽 회색 괄호(패키지)를 보고 고릅니다. 예) `Modifier (androidx.compose.ui)` ⭕, `Modifier (java.lang.reflect)` ❌
 
 ### 2-3. 자주 나오는 빌드 에러
 

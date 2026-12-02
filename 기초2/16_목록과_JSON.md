@@ -75,10 +75,66 @@ app/src/main/
 
 ## 3. 따라 치기 — `Lesson16.kt` (File)
 
+### 3-0. import 먼저 넣기 — `package` 줄 바로 아래
+
+파일을 만들고 `package com.example.basics` 바로 아래에 **아래 import를 먼저 전부 붙여 넣습니다.**
+- 아직 안 쓴 줄은 회색으로 보입니다. 아래 단계에서 코드를 치면 정상 색으로 바뀝니다.
+- 직접 치다가 자동 완성에 **같은 이름이 여러 개** 뜨면 → 이 목록과 **패키지(괄호 안)가 똑같은 것**을 고릅니다. 헷갈리는 후보 전체: [import 고르는 법](import_고르는_법.md)
+
+```kotlin
+import android.content.Context                             // Context
+import androidx.compose.foundation.clickable               // .clickable { } 누를 수 있게
+import androidx.compose.foundation.layout.Column           // Column { } 위→아래
+import androidx.compose.foundation.layout.Row              // Row { } 왼쪽→오른쪽
+import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
+import androidx.compose.foundation.layout.fillMaxSize      // 화면 전체
+import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
+import androidx.compose.foundation.layout.height           // 높이
+import androidx.compose.foundation.layout.padding          // 여백
+import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
+import androidx.compose.foundation.lazy.LazyColumn         // 스크롤되는 목록
+import androidx.compose.foundation.lazy.items              // items(리스트) { } (lazy.items를 골라야 함)
+import androidx.compose.material3.HorizontalDivider        // 가로 구분선
+import androidx.compose.material3.Text                     // 글자
+import androidx.compose.runtime.Composable                 // @Composable 표시
+import androidx.compose.runtime.remember                   // 값 기억 (파일 한 번만 읽기)
+import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
+import androidx.compose.ui.graphics.Color                  // 색
+import androidx.compose.ui.platform.LocalContext           // 화면에서 Context 꺼내기
+import androidx.compose.ui.unit.dp                         // 크기 단위 dp
+import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
+import org.json.JSONArray                                  // JSON 목록 [ … ] 읽기
+```
+
+> ⚠️ `items(fruits)`가 빨간색이면 `import androidx.compose.foundation.lazy.items`가 빠진 것입니다. (Alt + Enter 후보에서 `lazy.items` 고르기)
+
 ### 3-1. 과일 한 개를 담는 상자
 
 ```kotlin
 package com.example.basics
+
+import android.content.Context
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.json.JSONArray
 
 // 과일 한 개의 정보를 담는 상자. JSON의 { } 하나 = Fruit 하나
 //   data class = 값을 담는 용도의 클래스. println 하면 안의 값이 보기 좋게 나온다
@@ -160,36 +216,6 @@ data class Fruit(val id: Int, val name: String, val price: Int, val desc: String
 | `.clickable { … }` | 줄 전체를 누를 수 있게 (토스트는 14단원의 `context.toast`) |
 | `"%,d원".format(1500)` | `1,500원` (세 자리마다 쉼표) |
 | `HorizontalDivider()` | 가로 구분선 |
-
-### import
-
-```kotlin
-// 빨간 글자 위에서 Alt + Enter → 자동으로 추가된다.
-import android.content.Context                             // Context
-import androidx.compose.foundation.clickable               // .clickable { } 누를 수 있게
-import androidx.compose.foundation.layout.Column           // Column { } 위→아래
-import androidx.compose.foundation.layout.Row              // Row { } 왼쪽→오른쪽
-import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
-import androidx.compose.foundation.layout.fillMaxSize      // 화면 전체
-import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
-import androidx.compose.foundation.layout.height           // 높이
-import androidx.compose.foundation.layout.padding          // 여백
-import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
-import androidx.compose.foundation.lazy.LazyColumn         // 스크롤되는 목록
-import androidx.compose.foundation.lazy.items              // items(리스트) { } (lazy.items를 골라야 함)
-import androidx.compose.material3.HorizontalDivider        // 가로 구분선
-import androidx.compose.material3.Text                     // 글자
-import androidx.compose.runtime.Composable                 // @Composable 표시
-import androidx.compose.runtime.remember                   // 값 기억 (파일 한 번만 읽기)
-import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
-import androidx.compose.ui.graphics.Color                  // 색
-import androidx.compose.ui.platform.LocalContext           // 화면에서 Context 꺼내기
-import androidx.compose.ui.unit.dp                         // 크기 단위 dp
-import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
-import org.json.JSONArray                                  // JSON 목록 [ … ] 읽기
-```
-
-> ⚠️ `items(fruits)`가 빨간색이면 `import androidx.compose.foundation.lazy.items`가 빠진 것입니다. (Alt + Enter 후보에서 `lazy.items` 고르기)
 
 **▶ 앱에서 확인하기**
 
