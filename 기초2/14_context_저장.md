@@ -91,25 +91,32 @@ context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko.wikipedia
 
 ## 3. 따라 치기 — `Lesson14.kt` (File)
 
-### 3-0. import 먼저 넣기 — `package` 줄 바로 아래
-
-파일을 만들고 `package com.example.basics` 바로 아래에 **아래 import를 먼저 전부 붙여 넣습니다.**
-- 아직 안 쓴 줄은 회색으로 보입니다. 아래 단계에서 코드를 치면 정상 색으로 바뀝니다.
-- 직접 치다가 자동 완성에 **같은 이름이 여러 개** 뜨면 → 이 목록과 **패키지(괄호 안)가 똑같은 것**을 고릅니다. 헷갈리는 후보 전체: [import 고르는 법](import_고르는_법.md)
+### 3-1. 토스트 확장 함수
 
 ```kotlin
+package com.example.basics
+
 import android.content.Context                             // Context 신분증
-import android.content.Intent                              // Intent "이런 일 해 줘" 쪽지
-import android.net.Uri                                     // 주소 객체
 import android.widget.Toast                                // 토스트
+
+// Context에 toast 함수를 붙인다 (확장 함수). 함수 밖에 만들어서 어느 화면에서든 쓸 수 있다
+//   message = 띄울 문구 / this = 점 앞의 Context
+//   LENGTH_SHORT = 약 2초 / .show() = 띄우기 (빼먹으면 안 보임)
+fun Context.toast(message: String) =
+    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+```
+
+### 3-2. context, 저장소, 저장된 값으로 시작하는 상태
+
+**import 추가** (파일 맨 위 import 줄들 아래에)
+
+```kotlin
 import androidx.compose.foundation.layout.Column           // Column { } 위→아래
 import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
 import androidx.compose.foundation.layout.fillMaxSize      // 화면 전체
-import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
 import androidx.compose.foundation.layout.height           // 높이
 import androidx.compose.foundation.layout.padding          // 여백
 import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
-import androidx.compose.material3.Button                   // 버튼
 import androidx.compose.material3.Text                     // 글자
 import androidx.compose.runtime.Composable                 // @Composable 표시
 import androidx.compose.runtime.getValue                   // by로 상태 읽기
@@ -123,45 +130,6 @@ import androidx.compose.ui.platform.LocalContext           // 화면에서 Conte
 import androidx.compose.ui.unit.dp                         // 크기 단위 dp
 import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
 ```
-
-### 3-1. 토스트 확장 함수
-
-```kotlin
-package com.example.basics
-
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
-// Context에 toast 함수를 붙인다 (확장 함수). 함수 밖에 만들어서 어느 화면에서든 쓸 수 있다
-//   message = 띄울 문구 / this = 점 앞의 Context
-//   LENGTH_SHORT = 약 2초 / .show() = 띄우기 (빼먹으면 안 보임)
-fun Context.toast(message: String) =
-    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-```
-
-### 3-2. context, 저장소, 저장된 값으로 시작하는 상태
 
 ```diff
 +
@@ -191,6 +159,13 @@ fun Context.toast(message: String) =
 
 ### 3-3. 좋아요 버튼: 늘리고 → 저장하고 → 토스트
 
+**import 추가** (파일 맨 위 import 줄들 아래에)
+
+```kotlin
+import androidx.compose.foundation.layout.fillMaxWidth     // 가로 꽉
+import androidx.compose.material3.Button                   // 버튼
+```
+
 ```diff
           Spacer(Modifier.height(24.dp))
 +         Button(onClick = {
@@ -202,6 +177,13 @@ fun Context.toast(message: String) =
 ```
 
 ### 3-4. 브라우저 버튼
+
+**import 추가** (파일 맨 위 import 줄들 아래에)
+
+```kotlin
+import android.content.Intent                              // Intent "이런 일 해 줘" 쪽지
+import android.net.Uri                                     // 주소 객체
+```
 
 ```diff
           }, modifier = Modifier.fillMaxWidth()) { Text("좋아요 누르기") }

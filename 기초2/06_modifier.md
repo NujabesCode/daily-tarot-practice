@@ -50,56 +50,23 @@ Modifier
 
 ## 2. 따라 치기 — `Lesson06.kt` (File)
 
-### 2-0. import 먼저 넣기 — `package` 줄 바로 아래
-
-파일을 만들고 `package com.example.basics` 바로 아래에 **아래 import를 먼저 전부 붙여 넣습니다.**
-- 아직 안 쓴 줄은 회색으로 보입니다. 아래 단계에서 코드를 치면 정상 색으로 바뀝니다.
-- 직접 치다가 자동 완성에 **같은 이름이 여러 개** 뜨면 → 이 목록과 **패키지(괄호 안)가 똑같은 것**을 고릅니다. 헷갈리는 후보 전체: [import 고르는 법](import_고르는_법.md)
-
-```kotlin
-import androidx.compose.foundation.background              // .background(색)
-import androidx.compose.foundation.border                  // .border(두께, 색, 모양) 테두리
-import androidx.compose.foundation.layout.Box              // Box { } (여기서는 도형용)
-import androidx.compose.foundation.layout.Column           // Column { } 위→아래
-import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
-import androidx.compose.foundation.layout.height           // .height(…) 높이만 정하기
-import androidx.compose.foundation.layout.padding          // .padding(…) 여백
-import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
-import androidx.compose.foundation.layout.size             // .size(…) 크기
-import androidx.compose.foundation.shape.CircleShape       // 원 모양
-import androidx.compose.foundation.shape.RoundedCornerShape // 둥근 사각형 모양
-import androidx.compose.material3.Text                     // Text(…) 글자
-import androidx.compose.runtime.Composable                 // @Composable 표시
-import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
-import androidx.compose.ui.draw.clip                       // .clip(모양) 모양대로 자르기
-import androidx.compose.ui.graphics.Color                  // 색
-import androidx.compose.ui.unit.dp                         // 크기 단위 dp
-import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
-```
-
 ### 2-1. 순서 비교 ①
 
 ```kotlin
 package com.example.basics
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background              // .background(색)
+import androidx.compose.foundation.layout.Column           // Column { } 위→아래
+import androidx.compose.foundation.layout.Spacer           // Spacer 빈칸
+import androidx.compose.foundation.layout.height           // .height(…) 높이만 정하기
+import androidx.compose.foundation.layout.padding          // .padding(…) 여백
+import androidx.compose.foundation.layout.safeDrawingPadding // 상태바·아래 막대 피하기
+import androidx.compose.material3.Text                     // Text(…) 글자
+import androidx.compose.runtime.Composable                 // @Composable 표시
+import androidx.compose.ui.Modifier                        // Modifier 사슬의 시작
+import androidx.compose.ui.graphics.Color                  // 색
+import androidx.compose.ui.unit.dp                         // 크기 단위 dp
+import androidx.compose.ui.unit.sp                         // 글자 크기 단위 sp
 
 @Composable
 fun Lesson06() {
@@ -144,6 +111,16 @@ fun Lesson06() {
 
 ### 2-3. 모양 + 테두리 ③
 
+**import 추가** (파일 맨 위 import 줄들 아래에)
+
+```kotlin
+import androidx.compose.foundation.border                  // .border(두께, 색, 모양) 테두리
+import androidx.compose.foundation.layout.Box              // Box { } (여기서는 도형용)
+import androidx.compose.foundation.layout.size             // .size(…) 크기
+import androidx.compose.foundation.shape.RoundedCornerShape // 둥근 사각형 모양
+import androidx.compose.ui.draw.clip                       // .clip(모양) 모양대로 자르기
+```
+
 ```diff
           Spacer(Modifier.height(16.dp))
 +
@@ -164,6 +141,12 @@ fun Lesson06() {
 빈 `Box`에 크기·모양·색만 준 것 = **색깔 도형**
 
 ### 2-4. 원 ④
+
+**import 추가** (파일 맨 위 import 줄들 아래에)
+
+```kotlin
+import androidx.compose.foundation.shape.CircleShape       // 원 모양
+```
 
 ```diff
           Spacer(Modifier.height(16.dp))

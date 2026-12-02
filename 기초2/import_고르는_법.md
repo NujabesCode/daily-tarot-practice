@@ -22,7 +22,7 @@ ModifierInfo        (androidx.compose.ui.layout)     ← ❌ 이름이 다름 (M
 2. `material3`와 `material`이 둘 다 뜨면 → **`material3`**.
 3. `android.graphics`, `android.widget`, `java.…` 는 옛 안드로이드(XML 화면) 또는 자바용이라 **대부분 틀림.**
    예외 (이것들은 맞음): `android.content.Context`, `android.content.Intent`, `android.net.Uri`, `android.widget.Toast`, `java.time.LocalDate`, `org.json.JSONArray`
-4. 그래도 모르겠으면 → 아래 표, 또는 각 단원 **"import 먼저 넣기"** 목록과 똑같은 경로를 고른다.
+4. 그래도 모르겠으면 → 아래 표, 또는 각 단계 위의 **import 블록**과 똑같은 경로를 고른다.
 
 ---
 
