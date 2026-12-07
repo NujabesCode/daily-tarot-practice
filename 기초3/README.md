@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
 <img src="images/step1_full.png" width="240">
 
 - 앱 아이콘을 누르면 안드로이드가 `MainActivity` 객체를 만들고 `onCreate`를 부릅니다.
-- `super.onCreate(…)`가 **창은 준비**했지만, 그 창에 **아무것도 그리라고 하지 않았기 때문에** 빈 화면입니다.
+- 창(빈 화면)은 `onCreate`가 불리기 **전에** 안드로이드가 이미 만들어 둡니다. `super.onCreate(…)`는 이전 상태 복원, 창 상태 기록 같은 **부모의 기본 작업**만 하고, 그 창에 **아무것도 그리라고 하지 않았기 때문에** 빈 화면입니다.
 - 위쪽 회색 띠 = **상태바**(시계·배터리). 안드로이드가 그리는 영역이고 앱 화면이 아닙니다.
 
 ### 만약 `super.onCreate(…)`도 빼면?
@@ -224,7 +224,7 @@ Scaffold(Modifier.fillMaxSize(), (PaddingValues innerPadding) -> {
 
 | 줄 | 없으면 | 있으면 |
 |---|---|---|
-| `super.onCreate(savedInstanceState)` | 앱이 꺼짐 | 창이 준비됨 (빈 화면) |
+| `super.onCreate(savedInstanceState)` | 앱이 꺼짐 | 부모의 기본 작업 실행 (빈 화면) |
 | `setContent { … }` | 빈 화면 | `{ }` 안의 것이 그려짐 |
 | `enableEdgeToEdge()` | 상태바를 피해서 그림 (상태바 회색 띠) | 화면 끝까지 꽉 채움 (대신 글자가 겹칠 수 있음) |
 | `Scaffold { innerPadding -> }` + `Modifier.padding(innerPadding)` | 꽉 채울 때 글자가 상태바와 겹침 | 상태바만큼 띄워서 안 겹침 |
