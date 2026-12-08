@@ -193,6 +193,45 @@ double(5)       <span class="c">// 값을 넣어서 부름 → 10</span></code><
 <div class="key">괄호 <code>( )</code> 안 = <b>람다가 받을 것</b>, 화살표 뒤 = <b>람다가 돌려줄 것</b>.<br>
 함수가 이 타입으로 람다를 받는다는 건, <b>"내가 나중에 이 람다를 부를 거고, 부를 때 괄호 안의 값을 넣어 줄게"</b>라는 약속.</div>
 
+<h3>3-2. 타입마다 예시</h3>
+<p>표의 줄마다 <b>람다를 받는 함수</b>와 <b>그 함수를 부르는 코드</b>를 하나씩 만들어 실행했습니다.</p>
+
+<p><b>① <code>() -> Unit</code></b> — 아무것도 안 받고, 돌려주는 것도 없음</p>
+<pre><code><span class="k">fun</span> 두번(할일: <span class="hl">() -> Unit</span>) {
+    할일()                          <span class="c">// 넣어 줄 값 없이 그냥 실행</span>
+    할일()
+}
+
+두번(<span class="hl">{ println("안녕") }</span>)</code></pre>
+<pre class="out"><code>안녕
+안녕</code></pre>
+
+<p><b>② <code>(Int) -> Int</code></b> — 숫자 1개를 받고, 숫자를 돌려줌</p>
+<pre><code><span class="k">fun</span> 계산(숫자: Int, 방법: <span class="hl">(Int) -> Int</span>) {
+    <span class="k">val</span> 결과 = 방법(숫자)           <span class="c">// 람다에 숫자를 넣고, 람다가 돌려준 숫자를 받음</span>
+    println(결과)
+}
+
+계산(5, <span class="hl">{ x -> x * 2 }</span>)            <span class="c">// 5를 받아서 2배</span>
+계산(5, <span class="hl">{ x -> x + 100 }</span>)          <span class="c">// 5를 받아서 100 더하기</span></code></pre>
+<pre class="out"><code>10
+105</code></pre>
+<p class="small">같은 <code>계산</code> 함수인데, 넘긴 람다(하는 일)에 따라 결과가 달라집니다.</p>
+
+<p><b>③ <code>(String) -> Unit</code></b> — 글자 1개를 받고, 돌려주는 것 없음</p>
+<pre><code><span class="k">fun</span> 이름부르기(할일: <span class="hl">(String) -> Unit</span>) {
+    할일("민수")                    <span class="c">// 람다에 "민수"를 넣어서 실행</span>
+    할일("지영")                    <span class="c">// 람다에 "지영"을 넣어서 실행</span>
+}
+
+이름부르기(<span class="hl">{ s -> println("$s 안녕") }</span>)</code></pre>
+<pre class="out"><code>민수 안녕
+지영 안녕</code></pre>
+
+<p><b>④ <code>(PaddingValues) -> Unit</code></b> — 여백 값 1개를 받고, 돌려주는 것 없음</p>
+<pre><code>Scaffold(content = <span class="hl">{ innerPadding -> Greeting(modifier = Modifier.padding(innerPadding)) }</span>)</code></pre>
+<p class="small">③과 같은 구조입니다. 글자 대신 여백 값을 넣어 줄 뿐이에요. Scaffold는 안드로이드 앱 안에서만 돌아가서, 같은 구조를 직접 만들어 실행해 보는 건 6장(미니 Scaffold)에서 합니다.</p>
+
 <!-- ============================ 4 ============================ -->
 <h2>4. 괄호 밖으로 빼기 — <code>Scaffold(...) { }</code>가 이렇게 생긴 이유</h2>
 
