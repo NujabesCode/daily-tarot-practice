@@ -21,6 +21,10 @@ pre code { background: none; padding: 0; }
 .out { background: #E8F5E9; border-color: #A5D6A7; }
 .out::before { content: "실제 결과"; display: block; font-family: 'Malgun Gothic', sans-serif; font-size: 8.5pt; font-weight: bold; color: #2E7D32; margin-bottom: 1mm; }
 table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9.8pt; break-inside: avoid; }
+table.ex { break-inside: auto; }
+table.ex tr { break-inside: avoid; }
+table.ex pre { margin: 0; font-size: 8.4pt; padding: 2mm 2.5mm; break-inside: avoid; }
+table.ex pre.res { background: #E8F5E9; border-color: #A5D6A7; }
 th, td { border: 1px solid #CFD8DC; padding: 1.5mm 2.5mm; vertical-align: top; }
 th { background: #ECEFF1; text-align: left; }
 .box { border: 1px solid #90CAF9; background: #E3F2FD; border-radius: 5px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
@@ -181,56 +185,51 @@ double(5)       <span class="c">// 값을 넣어서 부름 → 10</span></code><
 안녕</code></pre>
 
 <h3>3-1. <code>() -> Unit</code> 은 "람다의 타입"</h3>
-<p><code>Int</code>가 "숫자 타입"이듯, <code>() -> Unit</code>은 "이런 모양의 람다"라는 타입입니다.</p>
-<table>
-<tr><th style="width:30%">타입</th><th>읽는 법</th><th style="width:30%">맞는 람다 예</th></tr>
-<tr><td><code>() -> Unit</code></td><td>아무것도 <b>안 받고</b>, 돌려주는 것도 없음(Unit)</td><td><code>{ println("안녕") }</code></td></tr>
-<tr><td><code>(Int) -> Int</code></td><td>숫자 1개를 받고, 숫자를 돌려줌</td><td><code>{ x -> x * 2 }</code></td></tr>
-<tr><td><code>(String) -> Unit</code></td><td>글자 1개를 받고, 돌려주는 것 없음</td><td><code>{ s -> println(s) }</code></td></tr>
-<tr><td><code>(PaddingValues) -> Unit</code></td><td><b>여백 값 1개를 받고</b>, 돌려주는 것 없음</td><td><code>{ innerPadding -> ... }</code> ← Scaffold!</td></tr>
-</table>
-
-<div class="key">괄호 <code>( )</code> 안 = <b>람다가 받을 것</b>, 화살표 뒤 = <b>람다가 돌려줄 것</b>.<br>
-함수가 이 타입으로 람다를 받는다는 건, <b>"내가 나중에 이 람다를 부를 거고, 부를 때 괄호 안의 값을 넣어 줄게"</b>라는 약속.</div>
-
-<h3>3-2. 타입마다 예시</h3>
-<p>표의 줄마다 <b>람다를 받는 함수</b>와 <b>그 함수를 부르는 코드</b>를 하나씩 만들어 실행했습니다.</p>
-
-<p><b>① <code>() -> Unit</code></b> — 아무것도 안 받고, 돌려주는 것도 없음</p>
-<pre><code><span class="k">fun</span> 두번(할일: <span class="hl">() -> Unit</span>) {
-    할일()                          <span class="c">// 넣어 줄 값 없이 그냥 실행</span>
+<p><code>Int</code>가 "숫자 타입"이듯, <code>() -> Unit</code>은 "이런 모양의 람다"라는 타입입니다. 줄마다 위의 <code>세번반복</code>처럼 <b>람다를 받는 함수</b>와 <b>그 함수를 부르는 코드</b>를 만들어 실행했습니다.</p>
+<table class="ex">
+<tr><th style="width:24%">타입 / 읽는 법</th><th>예시 (람다를 받는 함수 + 부르기)</th><th style="width:17%">실제 결과</th></tr>
+<tr><td><code>() -> Unit</code><br>아무것도 <b>안 받고</b>, 돌려주는 것도 없음</td>
+<td><pre><code><span class="k">fun</span> 두번(할일: <span class="hl">() -> Unit</span>) {
+    할일()
     할일()
 }
 
-두번(<span class="hl">{ println("안녕") }</span>)</code></pre>
-<pre class="out"><code>안녕
-안녕</code></pre>
-
-<p><b>② <code>(Int) -> Int</code></b> — 숫자 1개를 받고, 숫자를 돌려줌</p>
-<pre><code><span class="k">fun</span> 계산(숫자: Int, 방법: <span class="hl">(Int) -> Int</span>) {
-    <span class="k">val</span> 결과 = 방법(숫자)           <span class="c">// 람다에 숫자를 넣고, 람다가 돌려준 숫자를 받음</span>
+두번(<span class="hl">{ println("안녕") }</span>)</code></pre></td>
+<td><pre class="res"><code>안녕
+안녕</code></pre></td></tr>
+<tr><td><code>(Int) -> Int</code><br>숫자 1개를 받고, 숫자를 돌려줌</td>
+<td><pre><code><span class="k">fun</span> 계산(숫자: Int, 방법: <span class="hl">(Int) -> Int</span>) {
+    <span class="k">val</span> 결과 = 방법(숫자)
     println(결과)
 }
 
-계산(5, <span class="hl">{ x -> x * 2 }</span>)            <span class="c">// 5를 받아서 2배</span>
-계산(5, <span class="hl">{ x -> x + 100 }</span>)          <span class="c">// 5를 받아서 100 더하기</span></code></pre>
-<pre class="out"><code>10
-105</code></pre>
-<p class="small">같은 <code>계산</code> 함수인데, 넘긴 람다(하는 일)에 따라 결과가 달라집니다.</p>
-
-<p><b>③ <code>(String) -> Unit</code></b> — 글자 1개를 받고, 돌려주는 것 없음</p>
-<pre><code><span class="k">fun</span> 이름부르기(할일: <span class="hl">(String) -> Unit</span>) {
-    할일("민수")                    <span class="c">// 람다에 "민수"를 넣어서 실행</span>
-    할일("지영")                    <span class="c">// 람다에 "지영"을 넣어서 실행</span>
+계산(5, <span class="hl">{ x -> x * 2 }</span>)
+계산(5, <span class="hl">{ x -> x + 100 }</span>)</code></pre></td>
+<td><pre class="res"><code>10
+105</code></pre></td></tr>
+<tr><td><code>(String) -> Unit</code><br>글자 1개를 받고, 돌려주는 것 없음</td>
+<td><pre><code><span class="k">fun</span> 이름부르기(할일: <span class="hl">(String) -> Unit</span>) {
+    할일("민수")
+    할일("지영")
 }
 
-이름부르기(<span class="hl">{ s -> println("$s 안녕") }</span>)</code></pre>
-<pre class="out"><code>민수 안녕
-지영 안녕</code></pre>
+이름부르기(<span class="hl">{ s -> println("$s 안녕") }</span>)</code></pre></td>
+<td><pre class="res"><code>민수 안녕
+지영 안녕</code></pre></td></tr>
+<tr><td><code>(PaddingValues) -> Unit</code><br><b>여백 값 1개를 받고</b>, 돌려주는 것 없음</td>
+<td><pre><code><span class="k">fun</span> Scaffold(content: <span class="hl">(PaddingValues) -> Unit</span>) {
+    <span class="c">// (간단히 줄인 모양) 여백을 계산해서</span>
+    content(계산한여백)
+}
 
-<p><b>④ <code>(PaddingValues) -> Unit</code></b> — 여백 값 1개를 받고, 돌려주는 것 없음</p>
-<pre><code>Scaffold(content = <span class="hl">{ innerPadding -> Greeting(modifier = Modifier.padding(innerPadding)) }</span>)</code></pre>
-<p class="small">③과 같은 구조입니다. 글자 대신 여백 값을 넣어 줄 뿐이에요. Scaffold는 안드로이드 앱 안에서만 돌아가서, 같은 구조를 직접 만들어 실행해 보는 건 6장(미니 Scaffold)에서 합니다.</p>
+Scaffold(<span class="hl">{ innerPadding -></span>
+    <span class="hl">Greeting(modifier = Modifier.padding(innerPadding)) }</span>)</code></pre></td>
+<td class="small">앱 안에서만 실행돼서 여기선 못 돌림.<br>같은 구조를 6장 미니 Scaffold에서 실행</td></tr>
+</table>
+<p class="small">노란색 = 타입이 적힌 자리와, 그 자리에 실제로 넣은 람다. <code>계산</code>은 같은 함수인데 넘긴 람다(하는 일)에 따라 결과가 10, 105로 달라집니다.</p>
+
+<div class="key">괄호 <code>( )</code> 안 = <b>람다가 받을 것</b>, 화살표 뒤 = <b>람다가 돌려줄 것</b>.<br>
+함수가 이 타입으로 람다를 받는다는 건, <b>"내가 나중에 이 람다를 부를 거고, 부를 때 괄호 안의 값을 넣어 줄게"</b>라는 약속.</div>
 
 <!-- ============================ 4 ============================ -->
 <h2>4. 괄호 밖으로 빼기 — <code>Scaffold(...) { }</code>가 이렇게 생긴 이유</h2>
