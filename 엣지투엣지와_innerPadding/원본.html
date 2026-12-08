@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>enableEdgeToEdge와 innerPadding</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+body { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; font-size: 10.5pt; line-height: 1.65; color: #263238; background: #fff; }
+h1 { font-size: 21pt; margin: 0 0 4mm; color: #1A237E; }
+h2 { font-size: 15pt; margin: 9mm 0 3mm; padding: 2mm 3mm; background: #E8EAF6; border-left: 5px solid #3949AB; color: #1A237E; break-after: avoid; }
+h3 { font-size: 12pt; margin: 6mm 0 2mm; color: #283593; break-after: avoid; }
+p { margin: 1.5mm 0; }
+pre { font-family: Consolas, 'D2Coding', monospace; font-size: 9.3pt; line-height: 1.5; background: #F5F7FA; border: 1px solid #CFD8DC; border-radius: 4px; padding: 3mm 4mm; margin: 2mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+code { font-family: Consolas, monospace; background: #EEF1F5; padding: 0 3px; border-radius: 3px; font-size: 9.6pt; }
+pre code { background: none; padding: 0; }
+.c { color: #78909C; }
+.k { color: #6A1B9A; font-weight: bold; }
+.hl { background: #FFF59D; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9.8pt; break-inside: avoid; }
+th, td { border: 1px solid #CFD8DC; padding: 1.5mm 2.5mm; vertical-align: top; }
+th { background: #ECEFF1; text-align: left; }
+.box { border: 1px solid #90CAF9; background: #E3F2FD; border-radius: 5px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.key { border: 2px solid #3949AB; background: #fff; border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; font-size: 11pt; }
+.warn { border: 1px solid #FFB74D; background: #FFF3E0; border-radius: 5px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.bad { border: 1px solid #EF9A9A; background: #FFEBEE; border-radius: 5px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.toc li { margin: 0.8mm 0; }
+.page { break-before: page; }
+.cover { border: 2px solid #3949AB; border-radius: 8px; padding: 8mm; margin-bottom: 6mm; }
+.sub { color: #546E7A; }
+.small { font-size: 9pt; color: #546E7A; }
+
+/* ---------- 휴대폰 그림 ---------- */
+.phones { display: flex; gap: 5mm; justify-content: center; flex-wrap: wrap; margin: 4mm 0; break-inside: avoid; }
+.pw { width: 54mm; text-align: center; break-inside: avoid; }
+.pw.wide { width: 112mm; text-align: left; position: relative; height: 92mm; }
+.phone { position: relative; width: 46mm; height: 88mm; border: 2.5px solid #37474F; border-radius: 6mm; overflow: hidden; background: #ECEFF1; margin: 0 auto; }
+.pw.wide .phone { margin: 0; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 7mm; display: flex; justify-content: space-between; align-items: center; padding: 0 3.5mm; font: bold 7.5pt Consolas, monospace; z-index: 3; }
+.sb.solid { background: #263238; color: #fff; }
+.sb.clear { background: transparent; color: #000; }
+.sb.clear.w { color: #fff; }
+.nb { position: absolute; bottom: 0; left: 0; right: 0; height: 6mm; z-index: 3; display: flex; align-items: center; justify-content: center; }
+.nb i { display: block; width: 14mm; height: 1.2mm; border-radius: 1mm; background: #212121; }
+.nb.solid { background: #263238; } .nb.solid i { background: #fff; }
+.app { position: absolute; left: 0; right: 0; z-index: 1; background: #C5CAE9; }
+.app.full { top: 0; bottom: 0; }
+.app.mid { top: 7mm; bottom: 6mm; }
+.app.yellow { background: #FFF59D; }
+.txt { position: absolute; left: 3.5mm; font: bold 8.5pt 'Malgun Gothic', sans-serif; color: #1A237E; z-index: 2; white-space: nowrap; }
+.padt, .padb { position: absolute; left: 0; right: 0; z-index: 2; background: repeating-linear-gradient(45deg, rgba(255,152,0,.40) 0 1.4mm, transparent 1.4mm 2.8mm); }
+.padt { top: 0; height: 7mm; border-bottom: 1.2px dashed #E65100; }
+.padb { bottom: 0; height: 6mm; border-top: 1.2px dashed #E65100; }
+.clash { position: absolute; top: 0.6mm; left: 1.5mm; width: 29mm; height: 6mm; border: 2px solid #D32F2F; border-radius: 3mm; z-index: 4; }
+.topbar { position: absolute; top: 0; left: 0; right: 0; height: 17mm; background: #5E35B1; z-index: 1; }
+.topbar b { position: absolute; top: 9mm; left: 3.5mm; color: #fff; font-size: 9pt; }
+.cap { font-size: 9pt; margin-top: 1.5mm; line-height: 1.45; }
+.cap b { display: inline; }
+.cap > b:first-child { display: block; font-size: 10pt; }
+.ok { color: #2E7D32; } .no { color: #C62828; }
+.lab { position: absolute; left: 50mm; font-size: 9pt; line-height: 1.35; }
+.lab::before { content: "◀ "; color: #90A4AE; }
+.brk { position: absolute; left: 47.5mm; width: 2mm; border: 1.6px solid #E65100; border-left: none; }
+.legend { display: inline-block; width: 6mm; height: 3.2mm; vertical-align: middle; border: 1px dashed #E65100; background: repeating-linear-gradient(45deg, rgba(255,152,0,.40) 0 1.4mm, transparent 1.4mm 2.8mm); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 4mm; break-inside: avoid; margin: 3mm 0; }
+.grid2 .pw { width: auto; }
+</style></head>
+<body>
+
+<div class="cover">
+<h1>enableEdgeToEdge()와 Scaffold의 innerPadding</h1>
+<p class="sub">— 둘이 하는 일은 <b>정반대</b>인데, 왜 꼭 같이 쓰는지 그림으로 보기 —</p>
+<p class="small">그림 속 숫자(상태바 24dp 등)는 이해를 돕기 위한 예시입니다. 실제 높이는 기기마다 다르고, 그래서 직접 숫자를 쓰지 않고 <code>innerPadding</code>을 받아 씁니다.</p>
+</div>
+
+<h3>목차</h3>
+<ol class="toc" start="0">
+<li><b>한 장 요약</b> — 먼저 결론부터</li>
+<li><b>화면의 구조</b> — 상태바 / 앱 영역 / 내비게이션 바</li>
+<li><b>enableEdgeToEdge()</b> — 앱이 그릴 수 있는 도화지를 넓힌다</li>
+<li><b>그러면 생기는 문제</b> — 글씨가 시계 밑에 깔린다</li>
+<li><b>innerPadding</b> — "가려지는 만큼"을 알려 주는 숫자 4개</li>
+<li><b>템플릿 코드 한 줄씩 읽기</b></li>
+<li><b>4가지 경우 비교</b> — 켜고/끄고 × 붙이고/빼고</li>
+<li><b>배경은 꽉, 글씨는 안쪽</b> — Modifier 순서 (체이닝 복습)</li>
+<li><b>topBar를 넣으면 innerPadding은?</b></li>
+<li><b>확인 문제</b> (정답 포함)</li>
+</ol>
+
+<!-- ============================ 0 ============================ -->
+<h2>0. 한 장 요약</h2>
+
+<div class="bad"><b>❌ 흔한 오해</b><br>
+"<code>enableEdgeToEdge()</code>는 여백에 안 걸치게 그리게 해 주는 것"<br>
+→ <b>반대입니다.</b> <code>enableEdgeToEdge()</code>는 오히려 <b>걸치게</b>(화면 끝까지) 그리게 만듭니다.<br>
+→ 안 걸치게 해 주는 건 <code>Modifier.padding(innerPadding)</code>입니다.</div>
+
+<table>
+<tr><th style="width:34%">코드</th><th style="width:22%">한 마디로</th><th>하는 일</th></tr>
+<tr><td><code>enableEdgeToEdge()</code></td><td><b>도화지를 넓힌다</b></td><td>앱이 그릴 수 있는 범위를 <b>화면 맨 위 ~ 맨 아래 끝까지</b> 넓힘. 상태바·내비게이션 바는 <b>투명</b>해져서 앱 그림 <b>위에</b> 겹쳐 올라감.</td></tr>
+<tr><td><code>Scaffold { innerPadding -> }</code></td><td><b>위험 구역을 알려 준다</b></td><td>"위에서 24dp, 아래에서 48dp는 시스템 바에 가려져"라는 <b>숫자만 건네줌</b>. 알아서 비켜 주지는 않음.</td></tr>
+<tr><td><code>Modifier.padding(innerPadding)</code></td><td><b>실제로 비켜 앉는다</b></td><td>그 숫자만큼 안쪽으로 들여서 글씨·버튼이 가려지지 않게 함.</td></tr>
+</table>
+
+<div class="key">도화지는 <b>넓게</b>(<code>enableEdgeToEdge</code>) → 배경은 화면 끝까지 예쁘게<br>
+글씨는 <b>안쪽에</b>(<code>padding(innerPadding)</code>) → 시계·배터리·제스처 바에 안 가려지게</div>
+
+<div class="box"><b>비유: 유리창에 붙은 스티커</b><br>
+휴대폰 화면을 <b>유리창</b>, 앱을 유리창 뒤에 붙이는 <b>포스터</b>라고 생각해 보세요.<br>
+• 상태바(시계·배터리)는 유리창 <b>위쪽에 붙어 있는 투명 스티커</b>, 내비게이션 바는 <b>아래쪽 스티커</b>입니다.<br>
+• <code>enableEdgeToEdge()</code> = "포스터를 유리창 <b>전체 크기로</b> 붙여도 돼". 그럼 포스터 그림이 스티커 <b>뒤까지</b> 보여서 시원합니다.<br>
+• 그런데 포스터 맨 윗줄에 <b>제목 글씨</b>를 써 두면 스티커에 <b>가려집니다</b>.<br>
+• <code>innerPadding</code> = "위 스티커 높이 2cm, 아래 스티커 높이 1.5cm야"라는 <b>자로 잰 값</b>.<br>
+• <code>padding(innerPadding)</code> = 그 값만큼 <b>글씨를 안쪽에 쓰는 것</b>. 그림(배경)은 끝까지, 글씨는 안쪽.</div>
+
+<!-- ============================ 1 ============================ -->
+<h2 class="page">1. 화면의 구조</h2>
+<p>안드로이드 화면은 세 부분으로 나뉩니다. <b>위 띠와 아래 띠는 시스템(안드로이드)의 것</b>이고, 가운데가 원래 앱의 자리입니다.</p>
+
+<div class="phones">
+ <div class="pw wide">
+  <div class="phone">
+   <div class="sb solid">12:30<span>LTE ▮▮</span></div>
+   <div class="app mid"><div class="txt" style="top:3mm">앱 화면</div></div>
+   <div class="nb solid"><i></i></div>
+  </div>
+  <div class="lab" style="top:0.5mm"><b>상태바 (status bar)</b><br>시계, 배터리, 와이파이, 알림 아이콘</div>
+  <div class="lab" style="top:38mm"><b>앱 영역</b><br>내 앱이 그리는 곳</div>
+  <div class="lab" style="top:78mm"><b>내비게이션 바 (navigation bar)</b><br>제스처 막대 ━ 또는 ◁ ○ □ 버튼</div>
+ </div>
+</div>
+
+<p>상태바와 내비게이션 바를 합쳐서 <b>시스템 바(system bars)</b>라고 부릅니다. 이 문서의 핵심 질문은 하나입니다.</p>
+<div class="key">내 앱은 <b>가운데만</b> 그리나, 아니면 시스템 바 <b>뒤까지</b> 그리나?</div>
+
+<!-- ============================ 2 ============================ -->
+<h2 class="page">2. enableEdgeToEdge() — 도화지를 넓힌다</h2>
+
+<div class="phones">
+ <div class="pw">
+  <div class="phone">
+   <div class="sb solid">12:30<span>LTE ▮▮</span></div>
+   <div class="app mid"><div class="txt" style="top:3mm">Hello Android!</div></div>
+   <div class="nb solid"><i></i></div>
+  </div>
+  <div class="cap"><b>예전 방식 (끄면)</b>앱 도화지 = <b>가운데 보라색만</b>.<br>위·아래 띠는 시스템이 따로 칠함 (검정 등).</div>
+ </div>
+ <div class="pw">
+  <div class="phone">
+   <div class="app full"></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b>enableEdgeToEdge() 후</b>앱 도화지 = <b>화면 전체</b>(보라색이 끝까지).<br>시스템 바는 <b>투명</b>해져서 시계·배터리 <b>글자만</b> 앱 위에 떠 있음.</div>
+ </div>
+</div>
+
+<p>"Edge-to-Edge"는 말 그대로 <b>가장자리(edge)부터 가장자리(edge)까지</b>라는 뜻입니다. 즉 이 함수는:</p>
+<table>
+<tr><th style="width:30%">바뀌는 것</th><th>전</th><th>후</th></tr>
+<tr><td>앱이 그리는 범위</td><td>상태바 아래 ~ 내비게이션 바 위</td><td><b>화면 맨 위 ~ 맨 아래</b></td></tr>
+<tr><td>시스템 바 배경</td><td>시스템이 정한 색으로 칠해진 띠</td><td><b>투명</b> (앱 그림이 비쳐 보임)</td></tr>
+<tr><td>시계·배터리 글자</td><td>띠 위에 있음</td><td><b>앱 그림 위에</b> 겹쳐서 떠 있음</td></tr>
+</table>
+
+<div class="warn"><b>참고: Android 15부터는 기본이 이 모양</b><br>
+<code>targetSdk</code>가 35 이상인 앱을 Android 15 이상 기기에서 실행하면, 이 함수를 안 불러도 <b>자동으로 edge-to-edge</b>가 됩니다.
+<code>enableEdgeToEdge()</code>는 <b>옛날 버전 기기에서도 똑같은 모양</b>이 되도록 맞춰 주고, 시계·배터리 아이콘 색이 배경에 묻히지 않게 조정해 줍니다.
+그래서 새 프로젝트 템플릿에 기본으로 들어 있습니다. → 결국 "<b>끝까지 그려진다</b>"는 걸 전제로 앱을 만들어야 한다는 뜻입니다.</div>
+
+<!-- ============================ 3 ============================ -->
+<h2 class="page">3. 그러면 생기는 문제 — 글씨가 시계 밑에 깔린다</h2>
+<p>도화지가 화면 맨 위부터 시작하니까, <b>도화지의 (0, 0) 위치 = 화면의 진짜 맨 왼쪽 위 = 시계가 있는 자리</b>가 됩니다.</p>
+
+<pre><code>enableEdgeToEdge()
+setContent {
+    Text("Hello Android!")     <span class="c">// 아무 여백 없이 → 도화지 (0, 0)에 그려짐</span>
+}</code></pre>
+
+<div class="phones">
+ <div class="pw">
+  <div class="phone">
+   <div class="app full"><div class="txt" style="top:1.4mm">Hello Android!</div></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="clash"></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b class="no">❌ 겹침</b>"Hello Android!"와 "12:30"이 같은 자리에.<br>맨 아래에 버튼을 두면 제스처 막대와도 겹침.</div>
+ </div>
+</div>
+
+<div class="key">도화지를 넓혔으면, <b>가려지는 구역이 얼마나 되는지</b> 알아야 글씨를 피해서 놓을 수 있다.<br>
+→ 그 "얼마나"가 바로 <code>innerPadding</code>.</div>
+
+<!-- ============================ 4 ============================ -->
+<h2 class="page">4. innerPadding — "가려지는 만큼"을 알려 주는 숫자 4개</h2>
+
+<h3>4-1. innerPadding의 정체</h3>
+<p><code>innerPadding</code>의 타입은 <code>PaddingValues</code>입니다. 별것 아니고 <b>숫자 4개짜리 묶음</b>입니다.</p>
+<table>
+<tr><th>값</th><th>뜻</th><th>예시</th></tr>
+<tr><td><code>top</code></td><td>위에서 가려지는 높이 (상태바)</td><td>24.dp</td></tr>
+<tr><td><code>bottom</code></td><td>아래에서 가려지는 높이 (내비게이션 바)</td><td>48.dp</td></tr>
+<tr><td><code>start</code> / <code>end</code></td><td>왼쪽 / 오른쪽 (보통 세로 화면에선 0)</td><td>0.dp</td></tr>
+</table>
+
+<div class="phones">
+ <div class="pw wide">
+  <div class="phone">
+   <div class="app full"><div class="txt" style="top:8.5mm">Hello Android!</div></div>
+   <div class="padt"></div><div class="padb"></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="brk" style="top:0; height:7mm"></div>
+  <div class="lab" style="top:0"><b>innerPadding.top</b> = 상태바 높이</div>
+  <div class="lab" style="top:38mm"><span class="legend"></span> 주황 빗금 = innerPadding<br>(가려지는 구역)<br><br>글씨는 빗금 <b>안쪽</b>에서 시작 → <b class="ok">안 겹침</b></div>
+  <div class="brk" style="top:82mm; height:6mm"></div>
+  <div class="lab" style="top:81.5mm"><b>innerPadding.bottom</b> = 내비게이션 바 높이</div>
+ </div>
+</div>
+
+<h3>4-2. 누가 이 숫자를 알고 있나? → Scaffold</h3>
+<p>상태바 높이는 기기마다 다릅니다(노치가 있는 폰, 제스처 바 vs 3버튼 등). 그래서 개발자가 <code>24.dp</code>처럼 직접 쓰면 안 되고, <b>시스템에게 물어봐야</b> 합니다.
+<code>Scaffold</code>가 그걸 대신 물어보고 계산해서, <b>내용을 그리는 함수(람다)를 부를 때 인자로 넣어 줍니다.</b></p>
+
+<pre><code>Scaffold { <span class="hl">innerPadding -></span>
+    <span class="c">// Scaffold: "여기, 위 24dp / 아래 48dp 가려져. 이 숫자 줄게."</span>
+    Greeting(modifier = Modifier.padding(innerPadding))
+    <span class="c">// 나:       "알겠어, 그만큼 비켜서 그릴게."</span>
+}</code></pre>
+
+<p><code>{ innerPadding -> ... }</code>는 이런 함수를 줄여 쓴 것과 같습니다.</p>
+<pre><code><span class="k">fun</span> 내용그리기(innerPadding: PaddingValues) {     <span class="c">// Scaffold가 이 함수를 부르면서</span>
+    Greeting(modifier = Modifier.padding(innerPadding))  <span class="c">// 계산한 숫자를 넣어 줌</span>
+}</code></pre>
+
+<div class="key">⚠️ 가장 중요한 한 줄<br>
+<b>Scaffold는 숫자를 "알려만" 준다. 적용은 내가 한다.</b><br>
+<code>innerPadding</code>을 받아 놓고 <code>Modifier.padding(innerPadding)</code>을 안 붙이면 <b>아무것도 안 비켜집니다</b> → 3장의 겹침 그대로.</div>
+
+<!-- ============================ 5 ============================ -->
+<h2>5. 템플릿 코드 한 줄씩 읽기</h2>
+<p>Android Studio에서 새 프로젝트(Empty Activity)를 만들면 나오는 코드입니다.</p>
+<pre><code><span class="k">class</span> MainActivity : ComponentActivity() {
+    <span class="k">override fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="k">super</span>.onCreate(savedInstanceState)
+        enableEdgeToEdge()                                   <span class="c">// ①</span>
+        setContent {
+            MyAppTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->   <span class="c">// ② ③</span>
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding)               <span class="c">// ④</span>
+                    )
+                }
+            }
+        }
+    }
+}</code></pre>
+
+<table>
+<tr><th style="width:6%">#</th><th style="width:38%">코드</th><th>하는 일</th></tr>
+<tr><td>①</td><td><code>enableEdgeToEdge()</code></td><td>도화지를 화면 <b>끝까지</b> 넓힘. 시스템 바는 투명해짐. <span class="no">(이 상태로는 글씨가 시계와 겹칠 수 있음)</span></td></tr>
+<tr><td>②</td><td><code>Scaffold(Modifier.fillMaxSize())</code></td><td>화면 전체 크기의 뼈대를 깔고, <b>배경색을 화면 끝까지</b> 칠함. (상태바 뒤도 이 배경색)</td></tr>
+<tr><td>③</td><td><code>{ innerPadding -> }</code></td><td>Scaffold가 "위·아래 가려지는 높이"를 계산해서 <b>건네줌</b>. 아직 아무것도 안 비켜짐.</td></tr>
+<tr><td>④</td><td><code>Modifier.padding(innerPadding)</code></td><td>Greeting을 그 높이만큼 <b>안쪽으로 들여서</b> 그림. → <span class="ok">글씨가 시계·제스처 바와 안 겹침</span></td></tr>
+</table>
+
+<p>순서대로 보면 <b>① 넓히고 → ② 끝까지 칠하고 → ③ 위험 구역을 재고 → ④ 글씨만 피한다</b>. 이 흐름이 "왜 둘 다 같이 두나"의 답입니다.</p>
+
+<!-- ============================ 6 ============================ -->
+<h2>6. 4가지 경우 비교</h2>
+
+<div class="grid2">
+ <div class="pw">
+  <div class="phone">
+   <div class="sb solid">12:30<span>LTE ▮▮</span></div>
+   <div class="app mid"><div class="txt" style="top:1.5mm">Hello Android!</div></div>
+   <div class="nb solid"><i></i></div>
+  </div>
+  <div class="cap"><b>A. 끄고 / padding 없음</b>안 겹침. 하지만 위·아래가 시스템 색 띠라 답답함.<br><span class="small">(Android 15 + targetSdk 35 이상이면 이 모양이 안 나옴)</span></div>
+ </div>
+ <div class="pw">
+  <div class="phone">
+   <div class="sb solid">12:30<span>LTE ▮▮</span></div>
+   <div class="app mid"><div class="txt" style="top:1.5mm">Hello Android!</div></div>
+   <div class="nb solid"><i></i></div>
+  </div>
+  <div class="cap"><b>B. 끄고 / padding 있음</b>A와 똑같음. 이미 바 사이에만 그리니까 시스템이 알려 주는 가려지는 높이가 <b>0</b> → innerPadding도 0.</div>
+ </div>
+ <div class="pw">
+  <div class="phone">
+   <div class="app full"><div class="txt" style="top:1.4mm">Hello Android!</div></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="clash"></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b class="no">C. 켜고 / padding 없음 ❌</b>배경은 시원하지만 글씨가 시계에 깔림.</div>
+ </div>
+ <div class="pw">
+  <div class="phone">
+   <div class="app full"><div class="txt" style="top:8.5mm">Hello Android!</div></div>
+   <div class="padt"></div><div class="padb"></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b class="ok">D. 켜고 / padding 있음 ⭕ (템플릿)</b>배경은 끝까지, 글씨는 빗금(innerPadding) 안쪽.</div>
+ </div>
+</div>
+
+<!-- ============================ 7 ============================ -->
+<h2 class="page">7. 배경은 꽉, 글씨는 안쪽 — Modifier 순서</h2>
+<p>내 화면에 노란 배경을 깔고 싶다고 해 봅시다. <b>같은 재료</b>인데 <b>순서만</b> 바꾸면 결과가 달라집니다. (체이닝 문서에서 본 것처럼 Modifier는 <b>왼쪽부터 차례로</b> 적용됩니다.)</p>
+
+<div class="phones">
+ <div class="pw" style="width:66mm">
+<pre style="text-align:left; font-size:8.3pt"><code>Box(
+  Modifier
+    .fillMaxSize()
+    .<span class="hl">padding(innerPadding)</span>
+    .<span class="hl">background(Yellow)</span>
+) { Text("Hello") }</code></pre>
+  <div class="phone">
+   <div class="app full"></div>
+   <div class="app yellow" style="top:7mm; bottom:6mm"><div class="txt" style="top:1.5mm">Hello</div></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b>먼저 줄이고 → 칠함</b>안쪽으로 줄인 다음에 칠해서 노란색이 <b>가운데만</b>.<br>위·아래는 Scaffold 배경색(보라)이 보임.</div>
+ </div>
+ <div class="pw" style="width:66mm">
+<pre style="text-align:left; font-size:8.3pt"><code>Box(
+  Modifier
+    .fillMaxSize()
+    .<span class="hl">background(Yellow)</span>
+    .<span class="hl">padding(innerPadding)</span>
+) { Text("Hello") }</code></pre>
+  <div class="phone">
+   <div class="app full yellow"><div class="txt" style="top:8.5mm">Hello</div></div>
+   <div class="padt"></div><div class="padb"></div>
+   <div class="sb clear">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="cap"><b class="ok">먼저 칠하고 → 줄임 ⭕</b>전체에 노란색을 칠한 다음 안쪽으로 줄여서, 노란색은 <b>끝까지</b>, 글씨는 <b>안쪽</b>.</div>
+ </div>
+</div>
+
+<div class="key">"배경은 끝까지, 내용은 안쪽" = <code>.background(…)</code>를 <b>먼저</b>, <code>.padding(innerPadding)</code>을 <b>나중에</b>.</div>
+
+<!-- ============================ 8 ============================ -->
+<h2 class="page">8. topBar를 넣으면 innerPadding은?</h2>
+<p><code>Scaffold</code>에 <code>topBar</code>(맨 위 제목 줄)를 넣으면, innerPadding.top은 <b>상태바 + 탑바 높이</b>가 됩니다. 내용 입장에서는 둘 다 "가려지는 구역"이기 때문입니다.</p>
+
+<pre><code>Scaffold(
+    topBar = { TopAppBar(title = { Text("My App") }) }
+) { innerPadding ->
+    Greeting(modifier = Modifier.padding(innerPadding))   <span class="c">// 탑바 바로 아래에서 시작</span>
+}</code></pre>
+
+<div class="phones">
+ <div class="pw wide">
+  <div class="phone">
+   <div class="app full"><div class="txt" style="top:18.5mm">Hello Android!</div></div>
+   <div class="topbar"><b>My App</b></div>
+   <div class="sb clear w">12:30<span>LTE ▮▮</span></div>
+   <div class="nb"><i></i></div>
+  </div>
+  <div class="brk" style="top:0; height:7mm"></div>
+  <div class="lab" style="top:0">상태바 (예: 24dp)</div>
+  <div class="brk" style="top:7mm; height:10mm"></div>
+  <div class="lab" style="top:9mm">탑바 (TopAppBar 기본 64dp)</div>
+  <div class="lab" style="top:24mm; left:52mm; color:#E65100"><b>innerPadding.top = 24 + 64 = 88dp</b> (예시)</div>
+ </div>
+</div>
+
+<table>
+<tr><th>Scaffold 구성</th><th>innerPadding.top</th><th>innerPadding.bottom</th></tr>
+<tr><td>아무 바도 없음 (템플릿)</td><td>상태바 높이</td><td>내비게이션 바 높이</td></tr>
+<tr><td><code>topBar</code> 있음</td><td>상태바 + 탑바 높이</td><td>내비게이션 바 높이</td></tr>
+<tr><td><code>bottomBar</code> 있음</td><td>상태바 높이</td><td>내비게이션 바 + 바텀바 높이</td></tr>
+</table>
+<p>보라색 탑바 자체는 상태바 <b>뒤까지</b> 칠해지고(edge-to-edge), 제목 글씨 "My App"만 상태바 아래로 비켜 있습니다. 탑바 안에서도 똑같은 원리(배경은 끝까지, 글씨는 안쪽)가 쓰인 것입니다.
+어떤 경우든 <b>내 코드는 그대로 <code>Modifier.padding(innerPadding)</code></b>만 붙이면 됩니다. 숫자 계산은 Scaffold가 합니다.</p>
+
+<!-- ============================ 9 ============================ -->
+<h2 class="page">9. 확인 문제</h2>
+
+<p><b>Q1.</b> <code>enableEdgeToEdge()</code>를 호출하면 앱이 그릴 수 있는 범위는 넓어지나요, 좁아지나요?</p>
+<p><b>Q2.</b> 아래 코드에서 "hi"는 어디에 그려지나요? (edge-to-edge 켜진 상태)</p>
+<pre><code>Scaffold { innerPadding ->
+    Text("hi")
+}</code></pre>
+<p><b>Q3.</b> 상태바 뒤까지 빨간색이 보이는 것은 ㉠, ㉡ 중 어느 쪽인가요?</p>
+<pre><code>㉠ Modifier.fillMaxSize().padding(innerPadding).background(Color.Red)
+㉡ Modifier.fillMaxSize().background(Color.Red).padding(innerPadding)</code></pre>
+<p><b>Q4.</b> <code>Scaffold</code>에 <code>topBar</code>를 넣으면 <code>innerPadding.top</code>에는 무엇이 들어있나요?</p>
+<p><b>Q5.</b> 다음 문장에서 틀린 곳을 고치세요.<br>"<code>enableEdgeToEdge()</code>는 콘텐츠가 상태바에 안 걸치도록 여백을 만들어 준다."</p>
+<p><b>Q6.</b> 상태바가 24dp라서 <code>Modifier.padding(top = 24.dp)</code>로 직접 써 두면 왜 안 좋을까요?</p>
+
+<h3>정답</h3>
+<table>
+<tr><th style="width:8%">#</th><th>정답</th></tr>
+<tr><td>Q1</td><td><b>넓어집니다.</b> 화면 맨 위 ~ 맨 아래 끝까지 (시스템 바 뒤 포함).</td></tr>
+<tr><td>Q2</td><td><b>화면 맨 왼쪽 위, 시계와 겹친 자리.</b> innerPadding을 받기만 하고 적용하지 않았으니 아무것도 안 비켜짐. (Android Studio도 "innerPadding을 안 쓰고 있다"고 경고합니다)</td></tr>
+<tr><td>Q3</td><td><b>㉡.</b> 전체에 먼저 칠한 다음 안쪽으로 줄이기 때문. ㉠은 먼저 줄이고 칠해서 가운데만 빨강.</td></tr>
+<tr><td>Q4</td><td><b>상태바 높이 + 탑바 높이.</b> 내용 입장에선 둘 다 가려지는 구역.</td></tr>
+<tr><td>Q5</td><td>"여백을 만들어 준다" → "<b>화면 끝까지(상태바 뒤까지) 그리게 해 준다</b>". 여백(안 걸치게)은 <code>Modifier.padding(innerPadding)</code>이 담당.</td></tr>
+<tr><td>Q6</td><td>상태바 높이는 <b>기기마다 다르기</b> 때문 (노치, 펀치홀, 가로 화면, 3버튼/제스처 등). innerPadding은 그 기기의 실제 값을 넣어 줌.</td></tr>
+</table>
+
+<div class="key" style="margin-top:6mm">마지막으로 한 번 더<br>
+<code>enableEdgeToEdge()</code> = 도화지를 <b>넓힌다</b> (걸치게)<br>
+<code>innerPadding</code> = 가려지는 높이를 <b>알려 준다</b> (숫자만)<br>
+<code>Modifier.padding(innerPadding)</code> = 그만큼 <b>비켜 앉는다</b> (안 걸치게)</div>
+
+</body></html>

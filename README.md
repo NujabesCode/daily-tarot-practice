@@ -71,6 +71,8 @@
 | `기초3/` | 새 프로젝트 MainActivity를 한 줄씩 붙여 가며 실행 화면 보기 |
 | `기초/` | 실습 전 기초 — 타로 코드 기준 개념 정리 |
 | `체이닝과_확장함수/` | Kotlin 체이닝·확장 함수 설명 PDF |
+| `람다와_Scaffold/` | Kotlin 람다와 `Scaffold { innerPadding -> }` 설명 PDF |
+| `엣지투엣지와_innerPadding/` | `enableEdgeToEdge()`와 `innerPadding` 그림 설명 PDF |
 | `ModuleA/`, `ModuleB/`, `ModuleC/` | 단계별 가이드 |
 | `images/` | 대회 프로토타입 화면 (참고용) |
 | `제공파일/` | 대회 선수 제공 파일 중 JSON, SVG 아이콘 |
