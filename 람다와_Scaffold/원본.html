@@ -145,27 +145,23 @@ println(여러줄(1))</code></pre>
 101</code></pre>
 
 <h3>2-3. 받을 게 없으면 화살표도 없다</h3>
-<p>무언가를 <b>생략한 게 아니라</b>, 처음부터 <b>받는 값이 없는</b> 람다입니다. <code>fun</code>으로 쓰면 바로 보입니다.</p>
-<pre><code><span class="k">fun</span> 인사<span class="hl">()</span> { println("안녕") }          <span class="c">// 괄호가 비어 있음 = 받는 값 없음</span>
-<span class="k">fun</span> double<span class="hl">(x: Int)</span> { x * 2 }           <span class="c">// 괄호에 x가 있음 = 값 1개 받음</span></code></pre>
+<p>생략한 게 아니에요. 그 람다는 <b>처음부터 받는 값이 없어요.</b></p>
+<p><code>fun</code>으로 쓰면 바로 보여요.</p>
+<pre><code><span class="k">fun</span> 인사() { println("안녕") }          <span class="c">// 괄호가 비어 있음 = 받는 값 없음</span>
+<span class="k">fun</span> double(x: Int) { x * 2 }           <span class="c">// 괄호에 x가 있음 = 값 1개 받음</span></code></pre>
 
-<p>람다에서는 <b>괄호 안에 있던 것이 화살표 왼쪽으로 옮겨갑니다.</b> 괄호가 비어 있었으면 옮길 게 없으니, 화살표도 쓰지 않습니다.</p>
-<pre><code>{ println("안녕") }        <span class="c">// 옮길 게 없음 → 화살표 없이 바로 할 일</span>
-{ <span class="hl">x: Int -></span> x * 2 }      <span class="c">// x를 옮김 → "x ->"</span></code></pre>
+<p>람다에서는 <b>괄호 안에 있던 것이 화살표 왼쪽으로 옮겨가요.</b> 괄호가 비어 있었으면 옮길 게 없으니까 화살표도 안 씁니다.</p>
+<pre><code>{ println("안녕") }       <span class="c">// 옮길 게 없음 → 화살표 없이 바로 할 일</span>
+{ x: Int -> x * 2 }      <span class="c">// x를 옮김 → "x ->"</span></code></pre>
 
-<p><b>부를 때도 차이가 납니다.</b></p>
+<p><b>부를 때도 차이가 나요.</b></p>
 <pre><code><span class="k">val</span> 인사 = { println("안녕") }
-인사()              <span class="c">// 넣을 값이 없으니 빈 괄호로 부름</span>
+인사()          <span class="c">// 넣을 값이 없으니 빈 괄호로 부름 → "안녕"</span>
 
 <span class="k">val</span> double = { x: Int -> x * 2 }
-println(double(5))  <span class="c">// 값을 넣어서 부름</span></code></pre>
-<pre class="out"><code>안녕
-10</code></pre>
+double(5)       <span class="c">// 값을 넣어서 부름 → 10</span></code></pre>
 
-<div class="warn"><b>앞에 <code>val 이름 =</code>이 없는 건?</b><br>
-위의 첫 번째 비교 상자에서는 람다 <b>모양만</b> 보여 주려고 <code>val 이름 =</code>을 빼고 썼습니다.
-2-1처럼 <code>val a = { ... }</code>로 변수에 담아도 되고, 담지 않아도 람다 자체는 똑같습니다.
-(3장부터는 변수에 담지 않고 함수에 바로 넘기는 경우가 나옵니다.)</div>
+<p>혹시 앞에 <code>val 이름 =</code>이 없어서 헷갈린 거라면, 그건 맞아요. 2-3에서는 람다 모양만 비교하려고 <code>val 이름 =</code>을 빼고 썼어요. 2-1처럼 <code>val a = { ... }</code>로 변수에 담아도 되고, 안 담아도 람다 자체는 똑같아요.</p>
 <div class="box"><b>화살표가 보이면</b> → "이 람다는 <b>누군가 값을 넣어 준다</b>, 그 값의 이름은 화살표 왼쪽"이라고 읽으면 됩니다.<br>
 <code>{ innerPadding -> ... }</code> = "값을 하나 받는데, 그 이름을 <code>innerPadding</code>이라고 부를게".</div>
 
