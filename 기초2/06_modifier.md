@@ -198,4 +198,6 @@ import androidx.compose.foundation.shape.CircleShape       // 원 모양
 - A06 입력칸: `border(1.dp, 흰색, RoundedCornerShape(50))` 알약 모양 테두리
 - A07 성별 버튼: `clip(CircleShape)` 원
 
+✏️ 단원을 끝냈으면 실습: [06 실습. Modifier](06실습_modifier.md)
+
 👉 다음: [07. 정렬과 빈칸](07_정렬과_빈칸.md)

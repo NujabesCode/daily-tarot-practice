@@ -176,4 +176,6 @@ E AndroidRuntime:     at com.example.basics.MainActivity.onCreate$lambda$0(MainA
 - 화면 하나 끝날 때마다 ▶로 직접 눌러 보기.
 - 마지막 15분은 코딩 멈추고 **APK → 이름 → 루트 → 설치 확인**.
 
+✏️ 단원을 끝냈으면 실습: [19 실습. 에러 대처 · APK](19실습_에러_대처_APK.md)
+
 👉 다음: [20. 타로 앱과 연결](20_타로앱_연결.md)

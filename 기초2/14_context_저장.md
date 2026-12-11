@@ -245,4 +245,6 @@ import android.net.Uri                                     // 주소 객체
 - B03 Daily Master: `Intent.ACTION_VIEW` + 위키백과 "타로" 주소
 - B03~B05: "준비 중", "구매 완료", "달이 부족해요" 토스트
 
+✏️ 단원을 끝냈으면 실습: [14 실습. Context · 토스트 · 저장](14실습_context_저장.md)
+
 👉 다음: [15. 애니메이션](15_애니메이션.md)
